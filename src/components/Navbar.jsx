@@ -39,6 +39,29 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu on scroll or click outside of header
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const handleDocumentClick = (e) => {
+      if (document.body.contains(e.target) && !e.target.closest('header')) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    const handleWindowScroll = () => {
+      setIsMobileMenuOpen(false);
+    };
+
+    document.addEventListener('click', handleDocumentClick);
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+
+    return () => {
+      document.removeEventListener('click', handleDocumentClick);
+      window.removeEventListener('scroll', handleWindowScroll);
+    };
+  }, [isMobileMenuOpen]);
+
   const handleNavClick = (id) => {
     setIsMobileMenuOpen(false);
     const element = document.getElementById(id);
@@ -115,7 +138,10 @@ const Navbar = () => {
         {/* Mobile Menu Toggle Button */}
         <div className="lg:hidden flex items-center">
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsMobileMenuOpen(!isMobileMenuOpen);
+            }}
             className="text-gray-300 hover:text-[#22D3EE] transition-colors duration-300 focus:outline-none"
             aria-label="Toggle Menu"
           >
@@ -128,10 +154,10 @@ const Navbar = () => {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.4, ease: 'easeInOut' }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
             className="lg:hidden absolute top-full left-0 w-full bg-[#020617]/95 backdrop-blur-xl border-b border-white/10 shadow-2xl overflow-hidden"
           >
             <div className="flex flex-col px-6 py-6 space-y-5">

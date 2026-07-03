@@ -29,26 +29,48 @@ const Footer = () => {
       
       {/* Animated Stars Background */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        {stars.map((star) => (
-          <motion.div
-            key={star.id}
-            initial={{ opacity: 0.1 }}
-            animate={{ opacity: star.opacity }}
-            transition={{
-              duration: star.duration,
-              repeat: Infinity,
-              repeatType: 'reverse',
-              ease: 'easeInOut',
-            }}
-            className="absolute bg-white rounded-full"
-            style={{
-              width: star.size,
-              height: star.size,
-              left: `${star.x}%`,
-              top: `${star.y}%`,
-            }}
-          />
-        ))}
+        {/* Star Group A */}
+        <motion.div
+          animate={{ opacity: [0.2, 0.8, 0.2] }}
+          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute inset-0"
+        >
+          {stars.filter((_, i) => i % 2 === 0).map((star) => (
+            <div
+              key={star.id}
+              className="absolute bg-white rounded-full"
+              style={{
+                width: star.size,
+                height: star.size,
+                left: `${star.x}%`,
+                top: `${star.y}%`,
+                opacity: star.opacity,
+              }}
+            />
+          ))}
+        </motion.div>
+
+        {/* Star Group B */}
+        <motion.div
+          animate={{ opacity: [0.1, 0.6, 0.1] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute inset-0"
+        >
+          {stars.filter((_, i) => i % 2 === 1).map((star) => (
+            <div
+              key={star.id}
+              className="absolute bg-white rounded-full"
+              style={{
+                width: star.size,
+                height: star.size,
+                left: `${star.x}%`,
+                top: `${star.y}%`,
+                opacity: star.opacity,
+              }}
+            />
+          ))}
+        </motion.div>
+
         {/* Subtle Bottom Glow */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[200px] bg-gradient-to-t from-[#6D5DF6]/10 to-transparent blur-[100px]" />
       </div>

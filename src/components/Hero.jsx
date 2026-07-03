@@ -70,26 +70,68 @@ const Hero = () => {
         style={{ x: bgX, y: bgY }}
         className="absolute inset-[-5%] w-[110%] h-[110%] pointer-events-none z-0"
       >
-        {stars.map((star) => (
-          <motion.div
-            key={star.id}
-            initial={{ opacity: 0.2 }}
-            animate={{ opacity: star.opacity }}
-            transition={{
-              duration: star.duration,
-              repeat: Infinity,
-              repeatType: 'reverse',
-              delay: star.delay,
-            }}
-            className="absolute bg-white rounded-full"
-            style={{
-              width: star.size,
-              height: star.size,
-              left: `${star.x}%`,
-              top: `${star.y}%`,
-            }}
-          />
-        ))}
+        {/* Star Group A */}
+        <motion.div
+          animate={{ opacity: [0.3, 0.9, 0.3] }}
+          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute inset-0"
+        >
+          {stars.filter((_, i) => i % 3 === 0).map((star) => (
+            <div
+              key={star.id}
+              className="absolute bg-white rounded-full"
+              style={{
+                width: star.size,
+                height: star.size,
+                left: `${star.x}%`,
+                top: `${star.y}%`,
+                opacity: star.opacity,
+              }}
+            />
+          ))}
+        </motion.div>
+
+        {/* Star Group B */}
+        <motion.div
+          animate={{ opacity: [0.2, 0.8, 0.2] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute inset-0"
+        >
+          {stars.filter((_, i) => i % 3 === 1).map((star) => (
+            <div
+              key={star.id}
+              className="absolute bg-white rounded-full"
+              style={{
+                width: star.size,
+                height: star.size,
+                left: `${star.x}%`,
+                top: `${star.y}%`,
+                opacity: star.opacity,
+              }}
+            />
+          ))}
+        </motion.div>
+
+        {/* Star Group C */}
+        <motion.div
+          animate={{ opacity: [0.1, 0.7, 0.1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+          className="absolute inset-0"
+        >
+          {stars.filter((_, i) => i % 3 === 2).map((star) => (
+            <div
+              key={star.id}
+              className="absolute bg-white rounded-full"
+              style={{
+                width: star.size,
+                height: star.size,
+                left: `${star.x}%`,
+                top: `${star.y}%`,
+                opacity: star.opacity,
+              }}
+            />
+          ))}
+        </motion.div>
       </motion.div>
 
       {/* 3. Shooting Stars */}
