@@ -1,24 +1,35 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 
 // Component Imports
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Events from './components/Events';
-import Competitions from './components/Competitions';
-import Gallery from './components/Gallery';
-import FAQ from './components/FAQ';
-import Contact from './components/Contact';
-import Register from './components/Register';
-import BackToTop from './components/BackToTop';
-import Footer from './components/Footer';
+
+// Lazy load heavy components below the fold for faster initial load
+const About = lazy(() => import('./components/About'));
+const Events = lazy(() => import('./components/Events'));
+const Competitions = lazy(() => import('./components/Competitions'));
+const Gallery = lazy(() => import('./components/Gallery'));
+const FAQ = lazy(() => import('./components/FAQ'));
+const Contact = lazy(() => import('./components/Contact'));
+const Register = lazy(() => import('./components/Register'));
+const BackToTop = lazy(() => import('./components/BackToTop'));
+const Footer = lazy(() => import('./components/Footer'));
 
 const App = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    let ticking = false;
+    const checkMobile = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsMobile(window.innerWidth < 768);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
@@ -62,15 +73,17 @@ const App = () => {
       <div className="relative z-10 w-full max-w-[1920px] mx-auto flex flex-col">
         <Navbar />
         <Hero />
-        <About />
-        <Events />
-        <Competitions />
-        <Gallery />
-        <FAQ />
-        <Contact />
-        <Register />
-        <BackToTop />
-        <Footer />
+        <Suspense fallback={<div className="h-40 bg-transparent" />}>
+          <About />
+          <Events />
+          <Competitions />
+          <Gallery />
+          <FAQ />
+          <Contact />
+          <Register />
+          <BackToTop />
+          <Footer />
+        </Suspense>
       </div>
 
     </main>

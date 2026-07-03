@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 
@@ -17,26 +17,80 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Passive scroll listener for scrolled styling state
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      // Toggle glassmorphism background
-      setIsScrolled(window.scrollY > 50);
-
-      // Determine active section based on scroll position
-      const sections = [...navLinks, { id: 'register' }].map((link) => document.getElementById(link.id));
-      const scrollPosition = window.scrollY + 120; // Offset for fixed navbar
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(section.id);
-          break;
-        }
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 50);
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // IntersectionObserver to set active section asynchronously without layout reflows.
+  // Account for lazy-loaded sections by dynamically observing them as they mount.
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -50% 0px',
+      threshold: 0.1,
+    };
+
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const targetIds = [...navLinks, { id: 'register' }].map((link) => link.id);
+    const observedElements = new Set();
+
+    const checkAndObserve = () => {
+      let allObserved = true;
+      targetIds.forEach((id) => {
+        if (!observedElements.has(id)) {
+          const el = document.getElementById(id);
+          if (el) {
+            observer.observe(el);
+            observedElements.add(id);
+          } else {
+            allObserved = false;
+          }
+        }
+      });
+      return allObserved;
+    };
+
+    // Attempt to observe already-mounted elements
+    const isComplete = checkAndObserve();
+
+    // If some lazy-loaded elements are not mounted yet, listen on scroll to discover them
+    if (!isComplete) {
+      const handleScrollCheck = () => {
+        if (checkAndObserve()) {
+          window.removeEventListener('scroll', handleScrollCheck);
+        }
+      };
+      window.addEventListener('scroll', handleScrollCheck, { passive: true });
+      return () => {
+        window.removeEventListener('scroll', handleScrollCheck);
+        observer.disconnect();
+      };
+    }
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   // Close mobile menu on scroll or click outside of header
@@ -62,13 +116,13 @@ const Navbar = () => {
     };
   }, [isMobileMenuOpen]);
 
-  const handleNavClick = (id) => {
+  const handleNavClick = useCallback((id) => {
     setIsMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
 
   return (
     <header
