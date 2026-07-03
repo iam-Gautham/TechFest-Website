@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { IoEarthOutline } from 'react-icons/io5';
 import { FiUsers, FiCalendar, FiMonitor, FiAward } from 'react-icons/fi';

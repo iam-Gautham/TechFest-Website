@@ -1,5 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiX, FiMaximize2 } from 'react-icons/fi';
 
 const galleryData = [
   {
@@ -58,6 +59,20 @@ const itemVariants = {
 };
 
 const Gallery = () => {
+  const [activeImage, setActiveImage] = useState(null);
+
+  // Close lightbox on Escape key down
+  useEffect(() => {
+    if (!activeImage) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveImage(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeImage]);
+
   return (
     <section id="gallery" className="relative w-full py-24 overflow-hidden z-10">
       
@@ -102,10 +117,12 @@ const Gallery = () => {
           className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
         >
           {galleryData.map((item) => (
-            <motion.div
+            <motion.button
+              type="button"
               key={item.id}
               variants={itemVariants}
-              className="relative group break-inside-avoid overflow-hidden rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm cursor-pointer shadow-lg"
+              onClick={() => setActiveImage(item)}
+              className="relative w-full block text-left group break-inside-avoid overflow-hidden rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm cursor-pointer shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50"
             >
               {/* Image with Hover Zoom */}
               <img
@@ -118,6 +135,11 @@ const Gallery = () => {
               {/* Glass Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/95 via-[#020617]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
+              {/* Hover Zoom Icon */}
+              <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#020617]/80 border border-white/10 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                <FiMaximize2 size={16} />
+              </div>
+
               {/* Caption Content */}
               <div className="absolute bottom-0 left-0 w-full p-6 translate-y-6 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out flex flex-col justify-end">
                 <div className="w-8 h-[2px] bg-[#22D3EE] mb-3 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 delay-100" />
@@ -131,10 +153,61 @@ const Gallery = () => {
 
               {/* Decorative Glass Border Effect */}
               <div className="absolute inset-0 border border-white/0 group-hover:border-white/20 rounded-2xl transition-colors duration-500 pointer-events-none" />
-            </motion.div>
+            </motion.button>
           ))}
         </motion.div>
       </div>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {activeImage && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setActiveImage(null)}
+              className="absolute inset-0 bg-[#020617]/90 backdrop-blur-md cursor-zoom-out"
+            />
+
+            {/* Modal Container */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }}
+              className="relative max-w-5xl max-h-[85vh] z-10 flex flex-col items-center bg-[#020617]/80 border border-white/10 rounded-2xl overflow-hidden shadow-2xl"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setActiveImage(null)}
+                className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#020617]/80 border border-white/10 text-gray-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 transition-colors"
+                aria-label="Close image modal"
+              >
+                <FiX size={20} />
+              </button>
+
+              {/* Image */}
+              <img
+                src={activeImage.src}
+                alt={activeImage.title}
+                className="w-full h-auto max-h-[65vh] object-contain"
+              />
+
+              {/* Caption */}
+              <div className="w-full p-6 bg-gradient-to-t from-black/80 to-[#020617]/90 border-t border-white/5 text-left">
+                <h3 className="text-xl md:text-2xl font-orbitron font-bold text-white mb-1">
+                  {activeImage.title}
+                </h3>
+                <p className="text-[#22D3EE] font-inter text-xs uppercase tracking-widest font-semibold">
+                  {activeImage.subtitle}
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

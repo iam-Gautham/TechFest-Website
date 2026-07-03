@@ -117,3 +117,11 @@ code {
   box-sizing: border-box;
 }
 
+/* Add this to your src/index.css */
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}

@@ -1,22 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUp, FiTwitter, FiInstagram, FiLinkedin, FiGithub } from 'react-icons/fi';
 
 const Footer = () => {
-  const [stars, setStars] = useState([]);
-
-  useEffect(() => {
+  const [stars] = useState(() =>
     // Generate random stars for the footer background
-    const generatedStars = Array.from({ length: 50 }).map((_, i) => ({
+    Array.from({ length: 50 }).map((_, i) => ({
       id: i,
       size: Math.random() * 2 + 0.5,
       x: Math.random() * 100,
       y: Math.random() * 100,
       opacity: Math.random() * 0.5 + 0.1,
       duration: Math.random() * 3 + 2,
-    }));
-    setStars(generatedStars);
-  }, []);
+    }))
+  );
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -70,11 +67,17 @@ const Footer = () => {
               The premier space-themed technology and innovation festival. Engineering the future beyond the stars through collaboration, competition, and creation.
             </p>
             <div className="flex gap-4">
-              {[FiTwitter, FiInstagram, FiLinkedin, FiGithub].map((Icon, idx) => (
+              {[
+                { Icon: FiTwitter, label: 'Twitter' },
+                { Icon: FiInstagram, label: 'Instagram' },
+                { Icon: FiLinkedin, label: 'LinkedIn' },
+                { Icon: FiGithub, label: 'GitHub' },
+              ].map(({ Icon, label }, idx) => (
                 <a
                   key={idx}
                   href="#"
-                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#22D3EE] hover:border-[#22D3EE]/50 hover:bg-[#22D3EE]/10 transition-all duration-300"
+                  aria-label={label}
+                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#22D3EE] hover:border-[#22D3EE]/50 hover:bg-[#22D3EE]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 transition-all duration-300"
                 >
                   <Icon size={18} />
                 </a>
@@ -139,7 +142,7 @@ const Footer = () => {
           
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-gray-400 hover:text-white group transition-colors duration-300"
+            className="flex items-center gap-2 text-gray-400 hover:text-white group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 focus-visible:text-white rounded-lg px-2 py-1 transition-colors duration-300"
           >
             <span className="font-orbitron text-xs tracking-widest uppercase">Back to Top</span>
             <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-[#22D3EE]/20 group-hover:border-[#22D3EE]/50 group-hover:text-[#22D3EE] transition-all duration-300">

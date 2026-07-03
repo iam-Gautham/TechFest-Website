@@ -1,29 +1,67 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Events from "./components/Events";
-import Competitions from "./components/Competitions";
-import Gallery from "./components/Gallery";
-import FAQ from "./components/FAQ";
-import Contact from "./components/Contact";
-import BackToTop from "./components/BackToTop";
-import Footer from "./components/Footer";
+import { motion } from 'framer-motion';
 
-function App() {
+// Component Imports
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Events from './components/Events';
+import Competitions from './components/Competitions';
+import Gallery from './components/Gallery';
+import FAQ from './components/FAQ';
+import Contact from './components/Contact';
+import Register from './components/Register';
+import BackToTop from './components/BackToTop';
+import Footer from './components/Footer';
+
+const App = () => {
   return (
-    <div className="bg-slate-950 text-white overflow-x-hidden">
-      <Navbar />
-      <Hero />
-      <About />
-      <Events />
-      <Competitions />
-      <Gallery />
-      <FAQ />
-      <Contact />
-      <BackToTop />
-      <Footer />
-    </div>
+    <main className="relative min-h-screen bg-[#020617] text-[#F8FAFC] font-inter overflow-x-hidden selection:bg-[#22D3EE] selection:text-[#020617]">
+      
+      {/* Cosmic Background Effects */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#020617] via-[#020617] to-black opacity-90"></div>
+        
+        <motion.div
+          animate={{ scale: [1, 1.1, 1], opacity: [0.15, 0.25, 0.15] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#6D5DF6] blur-[120px]"
+        />
+        
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-[#22D3EE] blur-[150px]"
+        />
+        
+        <motion.div
+          animate={{ scale: [1, 1.15, 1], opacity: [0.05, 0.1, 0.05] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute top-[40%] left-[20%] w-[30vw] h-[30vw] rounded-full bg-[#FBBF24] blur-[100px]"
+        />
+
+        <div 
+          className="absolute inset-0 opacity-[0.04] mix-blend-overlay"
+          style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }}
+        ></div>
+      </div>
+
+      {/* Main Application Content */}
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto flex flex-col">
+        <Navbar />
+        <Hero />
+        <About />
+        <Events />
+        <Competitions />
+        <Gallery />
+        <FAQ />
+        <Contact />
+        <Register />
+        <BackToTop />
+        <Footer />
+      </div>
+
+    </main>
   );
-}
+};
 
 export default App;

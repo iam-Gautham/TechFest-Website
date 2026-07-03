@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FiMail, FiPhone, FiMapPin, FiSend, FiTwitter, FiGithub, FiLinkedin, FiInstagram } from 'react-icons/fi';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiMail, FiPhone, FiMapPin, FiSend, FiTwitter, FiGithub, FiLinkedin, FiInstagram, FiCheckCircle } from 'react-icons/fi';
 
 const contactInfo = [
   {
@@ -24,10 +24,10 @@ const contactInfo = [
 ];
 
 const socialLinks = [
-  { id: 1, icon: <FiTwitter />, href: '#' },
-  { id: 2, icon: <FiGithub />, href: '#' },
-  { id: 3, icon: <FiLinkedin />, href: '#' },
-  { id: 4, icon: <FiInstagram />, href: '#' },
+  { id: 1, icon: <FiTwitter />, href: '#', label: 'Twitter' },
+  { id: 2, icon: <FiGithub />, href: '#', label: 'GitHub' },
+  { id: 3, icon: <FiLinkedin />, href: '#', label: 'LinkedIn' },
+  { id: 4, icon: <FiInstagram />, href: '#', label: 'Instagram' },
 ];
 
 const containerVariants = {
@@ -48,6 +48,29 @@ const itemVariants = {
 };
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Simulate transmission delay
+    setTimeout(() => {
+      setIsSubmitted(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      // Reset back to the form after a few seconds
+      setTimeout(() => setIsSubmitted(false), 4000);
+    }, 800);
+  };
+
   return (
     <section id="contact" className="relative w-full py-24 overflow-hidden z-10">
       
@@ -111,7 +134,8 @@ const Contact = () => {
                 <a
                   key={social.id}
                   href={social.href}
-                  className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gradient-to-br hover:from-[#6D5DF6] hover:to-[#22D3EE] hover:border-transparent transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(34,211,238,0.4)]"
+                  aria-label={social.label}
+                  className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gradient-to-br hover:from-[#6D5DF6] hover:to-[#22D3EE] hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(34,211,238,0.4)]"
                 >
                   {social.icon}
                 </a>
@@ -134,67 +158,117 @@ const Contact = () => {
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#22D3EE]/20 to-transparent opacity-50 pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[#6D5DF6]/20 to-transparent opacity-50 pointer-events-none" />
 
-              <form className="relative z-10 flex flex-col gap-6">
-                
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
-                    Operative Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    placeholder="Enter your name"
-                    className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300"
-                  />
-                </div>
+              <AnimatePresence mode="wait">
+                {!isSubmitted ? (
+                  <motion.form
+                    key="contact-form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    onSubmit={handleSubmit}
+                    className="relative z-10 flex flex-col gap-6"
+                  >
+                    
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="name" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
+                        Operative Name
+                      </label>
+                      <input
+                        required
+                        type="text"
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Enter your name"
+                        className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300"
+                      />
+                    </div>
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
-                    Comlink (Email)
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300"
-                  />
-                </div>
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="email" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
+                        Comlink (Email)
+                      </label>
+                      <input
+                        required
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="Enter your email"
+                        className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300"
+                      />
+                    </div>
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="subject" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
-                    Subject Directive
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    placeholder="Enter subject"
-                    className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300"
-                  />
-                </div>
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="subject" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
+                        Subject Directive
+                      </label>
+                      <input
+                        required
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        placeholder="Enter subject"
+                        className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300"
+                      />
+                    </div>
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
-                    Transmission
-                  </label>
-                  <textarea
-                    id="message"
-                    rows="4"
-                    placeholder="Type your message here..."
-                    className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300 resize-none"
-                  ></textarea>
-                </div>
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="message" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
+                        Transmission
+                      </label>
+                      <textarea
+                        required
+                        id="message"
+                        name="message"
+                        rows="4"
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Type your message here..."
+                        className="w-full bg-[#020617]/50 border border-white/10 rounded-lg px-5 py-4 text-white font-inter placeholder-gray-600 focus:outline-none focus:border-[#22D3EE] focus:ring-1 focus:ring-[#22D3EE] transition-all duration-300 resize-none"
+                      ></textarea>
+                    </div>
 
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="button"
-                  className="w-full flex items-center justify-center gap-3 mt-4 py-4 bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] rounded-lg font-orbitron font-bold text-[#020617] tracking-widest uppercase hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] transition-all duration-300"
-                >
-                  <span>Initiate Transfer</span>
-                  <FiSend className="text-xl" />
-                </motion.button>
-                
-              </form>
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="submit"
+                      className="w-full flex items-center justify-center gap-3 mt-4 py-4 bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] rounded-lg font-orbitron font-bold text-[#020617] tracking-widest uppercase hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 transition-all duration-300"
+                    >
+                      <span>Initiate Transfer</span>
+                      <FiSend className="text-xl" />
+                    </motion.button>
+                    
+                  </motion.form>
+                ) : (
+                  <motion.div
+                    key="contact-success"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4, type: 'spring', bounce: 0.3 }}
+                    className="relative z-10 flex flex-col items-center justify-center text-center py-16"
+                  >
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', bounce: 0.5, delay: 0.1 }}
+                      className="w-20 h-20 rounded-full bg-[#22D3EE]/20 flex items-center justify-center mb-6 border border-[#22D3EE]/50"
+                    >
+                      <FiCheckCircle className="text-4xl text-[#22D3EE]" />
+                    </motion.div>
+                    <h4 className="font-orbitron font-bold text-xl text-white mb-2">Transmission Sent</h4>
+                    <p className="text-gray-400 font-inter text-sm max-w-xs">
+                      Mission Control has received your message and will respond via Comlink shortly.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </motion.div>
           

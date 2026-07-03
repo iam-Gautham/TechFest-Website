@@ -12,7 +12,7 @@ export const faq = [
   {
     id: 3,
     question: 'Is accommodation provided for offline events?',
-    answer: 'Yes! We provide futuristic pod-style accommodations and cosmic-themed meals for all registered participants attending the offline flagship events. Details will be shared upon successful registration.',
+    answer: 'Accommodation and meal arrangements, if applicable, will be announced by the organizing team before the event. Registered participants will receive all necessary logistical details in advance.',
   },
   {
     id: 4,

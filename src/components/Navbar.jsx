@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX } from 'react-icons/fi';
 
@@ -23,13 +23,13 @@ const Navbar = () => {
       setIsScrolled(window.scrollY > 50);
 
       // Determine active section based on scroll position
-      const sections = navLinks.map((link) => document.getElementById(link.id));
+      const sections = [...navLinks, { id: 'register' }].map((link) => document.getElementById(link.id));
       const scrollPosition = window.scrollY + 120; // Offset for fixed navbar
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
         if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navLinks[i].id);
+          setActiveSection(section.id);
           break;
         }
       }
@@ -82,7 +82,7 @@ const Navbar = () => {
             >
               <button
                 onClick={() => handleNavClick(link.id)}
-                className={`text-sm font-orbitron uppercase tracking-widest transition-colors duration-300 ${
+                className={`text-sm font-orbitron uppercase tracking-widest transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 focus-visible:text-white rounded-md px-1.5 py-0.5 ${
                   activeSection === link.id ? 'text-white' : 'text-gray-400 hover:text-[#22D3EE]'
                 }`}
               >
@@ -105,7 +105,8 @@ const Navbar = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.7 }}
-            className="ml-4 px-6 py-2.5 rounded-full font-orbitron font-bold text-sm tracking-widest bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] text-[#020617] hover:shadow-[0_0_20px_rgba(34,211,238,0.5)] hover:scale-105 transition-all duration-300"
+            onClick={() => handleNavClick('register')}
+            className="ml-4 px-6 py-2.5 rounded-full font-orbitron font-bold text-sm tracking-widest bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] text-[#020617] hover:shadow-[0_0_20px_rgba(34,211,238,0.5)] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 transition-all duration-300"
           >
             REGISTER
           </motion.button>
@@ -141,7 +142,7 @@ const Navbar = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                   onClick={() => handleNavClick(link.id)}
-                  className={`text-left text-lg font-orbitron tracking-widest uppercase transition-colors flex items-center ${
+                  className={`text-left text-lg font-orbitron tracking-widest uppercase transition-colors flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 rounded px-1.5 ${
                     activeSection === link.id
                       ? 'text-[#22D3EE]'
                       : 'text-gray-400 hover:text-white'
@@ -157,7 +158,8 @@ const Navbar = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="mt-4 w-full px-6 py-3.5 rounded-lg font-orbitron font-bold text-sm tracking-widest bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] text-[#020617] shadow-[0_0_15px_rgba(109,93,246,0.4)] active:scale-95 transition-transform"
+                onClick={() => handleNavClick('register')}
+                className="mt-4 w-full px-6 py-3.5 rounded-lg font-orbitron font-bold text-sm tracking-widest bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] text-[#020617] shadow-[0_0_15px_rgba(109,93,246,0.4)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]/50 transition-all"
               >
                 REGISTER NOW
               </motion.button>

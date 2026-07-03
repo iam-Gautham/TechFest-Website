@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { FaUserAstronaut } from 'react-icons/fa';
 import { IoPlanetOutline } from 'react-icons/io5';
@@ -30,9 +30,8 @@ const Hero = () => {
   };
 
   // Generate static starfield on mount to avoid hydration issues
-  const [stars, setStars] = useState([]);
-  useEffect(() => {
-    const generatedStars = Array.from({ length: 120 }).map((_, i) => ({
+  const [stars] = useState(() =>
+    Array.from({ length: 120 }).map((_, i) => ({
       id: i,
       size: Math.random() * 2.5 + 0.5,
       x: Math.random() * 100,
@@ -40,9 +39,22 @@ const Hero = () => {
       opacity: Math.random() * 0.7 + 0.3,
       duration: Math.random() * 3 + 2,
       delay: Math.random() * 2,
-    }));
-    setStars(generatedStars);
-  }, []);
+    }))
+  );
+
+  // Pre-generate shooting star coordinates to keep them stable and pure
+  const [shootingStars] = useState(() =>
+    [1, 2, 3].map((i) => ({
+      id: i,
+      delay: i * 3.5 + Math.random() * 2,
+      top: Math.random() * 30,
+      right: Math.random() * 30,
+    }))
+  );
+
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section
@@ -82,21 +94,21 @@ const Hero = () => {
 
       {/* 3. Shooting Stars */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        {[1, 2, 3].map((i) => (
+        {shootingStars.map((star) => (
           <motion.div
-            key={`shooting-star-${i}`}
+            key={`shooting-star-${star.id}`}
             initial={{ x: '120vw', y: '-20vh', opacity: 1 }}
             animate={{ x: '-20vw', y: '100vh', opacity: 0 }}
             transition={{
               duration: 1.2,
-              delay: i * 3.5 + Math.random() * 2,
+              delay: star.delay,
               repeat: Infinity,
               ease: 'linear',
             }}
             className="absolute w-40 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent transform -rotate-45"
             style={{
-              top: `${Math.random() * 30}%`,
-              right: `${Math.random() * 30}%`,
+              top: `${star.top}%`,
+              right: `${star.right}%`,
             }}
           />
         ))}
@@ -164,10 +176,13 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-5 md:gap-8 w-full sm:w-auto"
+          className="flex flex-col sm:flex-row items-center justify-center gap-5 w-full max-w-md sm:max-w-none mx-auto px-6 sm:px-0"
         >
           {/* Glassmorphism Button */}
-          <button className="group relative px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-full font-orbitron font-semibold text-white tracking-widest hover:bg-white/10 hover:border-white/30 transition-all duration-300 overflow-hidden w-full sm:w-auto">
+          <button 
+            onClick={() => scrollToSection('events')}
+            className="group relative w-full sm:w-auto min-w-[220px] px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-full font-orbitron font-semibold text-white tracking-widest hover:bg-white/10 hover:border-white/30 transition-all duration-300 overflow-hidden"
+          >
             <span className="relative z-10 flex items-center justify-center gap-2">
               Explore Events
             </span>
@@ -175,7 +190,10 @@ const Hero = () => {
           </button>
 
           {/* Solid Gradient Button */}
-          <button className="px-8 py-4 bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] rounded-full font-orbitron font-bold text-[#020617] tracking-widest hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 w-full sm:w-auto">
+          <button 
+            onClick={() => scrollToSection('register')}
+            className="w-full sm:w-auto min-w-[220px] px-8 py-4 bg-gradient-to-r from-[#6D5DF6] to-[#22D3EE] rounded-full font-orbitron font-bold text-[#020617] tracking-widest hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+          >
             Register Now
           </button>
         </motion.div>
@@ -187,9 +205,7 @@ const Hero = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 1 }}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center cursor-pointer z-20 group"
-        onClick={() => {
-          document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-        }}
+        onClick={() => scrollToSection('about')}
       >
         <span className="text-gray-400 font-inter text-xs tracking-widest uppercase mb-2 group-hover:text-white transition-colors duration-300">
           Scroll to explore

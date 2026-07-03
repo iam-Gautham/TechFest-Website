@@ -1,14 +1,16 @@
 import { FiTerminal, FiCpu, FiLayout, FiLock, FiGlobe, FiDatabase } from 'react-icons/fi';
 
-export const competitions = [
+export const competitionsData = [
   {
     id: 1,
     title: 'Galactic CodeSprint',
     description: 'Optimize algorithms for a simulated zero-gravity physics engine. Efficiency is your only lifeline.',
     difficulty: 'Hard',
     status: 'Open',
-    seats: 100,
-    icon: FiTerminal,
+    totalSeats: 100,
+    filledSeats: 85,
+    icon: <FiTerminal className="text-2xl text-[#22D3EE]" />,
+    gradient: 'from-[#22D3EE] to-[#6D5DF6]',
   },
   {
     id: 2,
@@ -16,8 +18,10 @@ export const competitions = [
     description: 'Program an AI to navigate a rover through unpredictable Martian terrain with delayed telemetry.',
     difficulty: 'Expert',
     status: 'Closed',
-    seats: 50,
-    icon: FiCpu,
+    totalSeats: 50,
+    filledSeats: 50,
+    icon: <FiCpu className="text-2xl text-red-400" />,
+    gradient: 'from-red-400 to-[#ea580c]',
   },
   {
     id: 3,
@@ -25,8 +29,10 @@ export const competitions = [
     description: 'Design intuitive, high-contrast interfaces for next-generation interstellar starship consoles.',
     difficulty: 'Medium',
     status: 'Open',
-    seats: 200,
-    icon: FiLayout,
+    totalSeats: 200,
+    filledSeats: 120,
+    icon: <FiLayout className="text-2xl text-[#6D5DF6]" />,
+    gradient: 'from-[#6D5DF6] to-[#ec4899]',
   },
   {
     id: 4,
@@ -34,8 +40,10 @@ export const competitions = [
     description: 'Decrypt intercepted alien signals using advanced quantum computing protocols and algorithms.',
     difficulty: 'Expert',
     status: 'Closing Soon',
-    seats: 75,
-    icon: FiLock,
+    totalSeats: 75,
+    filledSeats: 65,
+    icon: <FiLock className="text-2xl text-[#FBBF24]" />,
+    gradient: 'from-[#FBBF24] to-[#ea580c]',
   },
   {
     id: 5,
@@ -43,8 +51,10 @@ export const competitions = [
     description: 'Calculate and map the most fuel-efficient trajectory for deep space exploration probes.',
     difficulty: 'Hard',
     status: 'Open',
-    seats: 150,
-    icon: FiGlobe,
+    totalSeats: 150,
+    filledSeats: 45,
+    icon: <FiGlobe className="text-2xl text-[#10b981]" />,
+    gradient: 'from-[#10b981] to-[#3b82f6]',
   },
   {
     id: 6,
@@ -52,7 +62,9 @@ export const competitions = [
     description: 'Analyze vast astronomical datasets to identify patterns and locate habitable exoplanets.',
     difficulty: 'Medium',
     status: 'Closing Soon',
-    seats: 300,
-    icon: FiDatabase,
+    totalSeats: 300,
+    filledSeats: 290,
+    icon: <FiDatabase className="text-2xl text-[#8b5cf6]" />,
+    gradient: 'from-[#8b5cf6] to-[#22D3EE]',
   }
 ];

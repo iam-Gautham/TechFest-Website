@@ -1,6 +1,6 @@
 import { FiCode, FiCpu, FiMonitor, FiTarget, FiDatabase, FiShield } from 'react-icons/fi';
 
-export const events = [
+export const eventsData = [
   {
     id: 1,
     title: 'Nebula Hackathon',
@@ -8,7 +8,8 @@ export const events = [
     prize: '$5,000',
     duration: '48 Hours',
     difficulty: 'Hard',
-    icon: FiCode,
+    icon: <FiCode className="text-4xl text-[#22D3EE]" />,
+    gradient: 'from-[#22D3EE] to-[#6D5DF6]',
   },
   {
     id: 2,
@@ -17,7 +18,8 @@ export const events = [
     prize: '$3,500',
     duration: '6 Hours',
     difficulty: 'Expert',
-    icon: FiCpu,
+    icon: <FiCpu className="text-4xl text-[#FBBF24]" />,
+    gradient: 'from-[#FBBF24] to-[#ea580c]',
   },
   {
     id: 3,
@@ -26,7 +28,8 @@ export const events = [
     prize: '$2,000',
     duration: '24 Hours',
     difficulty: 'Medium',
-    icon: FiMonitor,
+    icon: <FiMonitor className="text-4xl text-[#6D5DF6]" />,
+    gradient: 'from-[#6D5DF6] to-[#ec4899]',
   },
   {
     id: 4,
@@ -35,7 +38,8 @@ export const events = [
     prize: '$4,000',
     duration: '2 Days',
     difficulty: 'Medium',
-    icon: FiTarget,
+    icon: <FiTarget className="text-4xl text-[#10b981]" />,
+    gradient: 'from-[#10b981] to-[#3b82f6]',
   },
   {
     id: 5,
@@ -44,7 +48,8 @@ export const events = [
     prize: '$6,000',
     duration: '12 Hours',
     difficulty: 'Expert',
-    icon: FiDatabase,
+    icon: <FiDatabase className="text-4xl text-[#8b5cf6]" />,
+    gradient: 'from-[#8b5cf6] to-[#22D3EE]',
   },
   {
     id: 6,
@@ -53,6 +58,7 @@ export const events = [
     prize: '$3,000',
     duration: '8 Hours',
     difficulty: 'Hard',
-    icon: FiShield,
+    icon: <FiShield className="text-4xl text-[#ef4444]" />,
+    gradient: 'from-[#ef4444] to-[#f59e0b]',
   }
-];  
+];
