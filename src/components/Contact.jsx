@@ -13,7 +13,7 @@ const contactInfo = [
     id: 2,
     icon: <FiPhone className="text-2xl text-[#6D5DF6]" />,
     label: 'Direct Uplink',
-    value: '+1 (800) 555-0199',
+    value: '+91 7709767676',
   },
   {
     id: 3,
@@ -73,14 +73,14 @@ const Contact = () => {
 
   return (
     <section id="contact" className="relative w-full py-24 overflow-hidden z-10">
-      
+
       {/* Background Decor */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-[#6D5DF6]/10 blur-[150px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#22D3EE]/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          
+
           {/* Left Column: Mission Control Info */}
           <motion.div
             variants={containerVariants}
@@ -95,14 +95,14 @@ const Contact = () => {
                 Establish Connection
               </span>
             </motion.div>
-            
+
             <motion.h2
               variants={itemVariants}
               className="text-4xl md:text-5xl font-orbitron font-bold text-white mb-6 tracking-wide leading-tight"
             >
               CONTACT <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#22D3EE] to-[#6D5DF6]">MISSION CONTROL</span>
             </motion.h2>
-            
+
             <motion.p
               variants={itemVariants}
               className="text-gray-400 font-inter text-lg leading-relaxed mb-12 font-light max-w-md"
@@ -153,7 +153,7 @@ const Contact = () => {
           >
             {/* Form Glass Container */}
             <div className="relative bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl p-8 md:p-10 shadow-2xl overflow-hidden">
-              
+
               {/* Corner Accents */}
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#22D3EE]/20 to-transparent opacity-50 pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[#6D5DF6]/20 to-transparent opacity-50 pointer-events-none" />
@@ -169,7 +169,7 @@ const Contact = () => {
                     onSubmit={handleSubmit}
                     className="relative z-10 flex flex-col gap-6"
                   >
-                    
+
                     <div className="flex flex-col gap-2">
                       <label htmlFor="name" className="text-xs font-orbitron text-gray-400 tracking-widest uppercase ml-1">
                         Operative Name
@@ -243,7 +243,7 @@ const Contact = () => {
                       <span>Initiate Transfer</span>
                       <FiSend className="text-xl" />
                     </motion.button>
-                    
+
                   </motion.form>
                 ) : (
                   <motion.div
@@ -271,7 +271,7 @@ const Contact = () => {
               </AnimatePresence>
             </div>
           </motion.div>
-          
+
         </div>
       </div>
     </section>
