@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
-
 @import "tailwindcss";
 
 :root {
@@ -124,4 +122,94 @@ code {
   min-height: 100vh;
   margin: 0;
   padding: 0;
+}
+
+/* GPU-Accelerated Animations */
+@keyframes spinClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes floatEarth {
+  0%, 100% { transform: translateY(-15px); }
+  50% { transform: translateY(15px); }
+}
+
+@keyframes floatAstronaut {
+  0%, 100% { transform: translateY(-20px) rotate(-10deg); }
+  50% { transform: translateY(20px) rotate(10deg); }
+}
+
+@keyframes bounceScroll {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes shootingStarAnim {
+  0% {
+    transform: translate3d(120vw, -20vh, 0) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-20vw, 100vh, 0) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes blinkA {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes blinkB {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes blinkC {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.7; }
+}
+
+/* Background float animations for cosmic glows (Desktop only to prevent mobile lag) */
+@keyframes floatGlow1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.15; }
+  50% { transform: translate3d(2%, 4%, 0) scale(1.1); opacity: 0.25; }
+}
+
+@keyframes floatGlow2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.1; }
+  50% { transform: translate3d(-3%, -2%, 0) scale(1.2); opacity: 0.2; }
+}
+
+@keyframes floatGlow3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.05; }
+  50% { transform: translate3d(1%, -3%, 0) scale(1.15); opacity: 0.1; }
+}
+
+/* Animation Classes */
+.animate-spin-clockwise-40 { animation: spinClockwise 40s linear infinite; }
+.animate-spin-clockwise-20 { animation: spinClockwise 20s linear infinite; }
+.animate-spin-clockwise-10 { animation: spinClockwise 10s linear infinite; }
+.animate-spin-clockwise-60 { animation: spinClockwise 60s linear infinite; }
+.animate-spin-clockwise-120 { animation: spinClockwise 120s linear infinite; }
+.animate-spin-counter-clockwise-30 { animation: spinCounterClockwise 30s linear infinite; }
+.animate-float-earth { animation: floatEarth 5s infinite ease-in-out; }
+.animate-float-astronaut { animation: floatAstronaut 8s infinite ease-in-out; }
+.animate-bounce-scroll { animation: bounceScroll 1.5s infinite ease-in-out; }
+.animate-shooting-star { animation: shootingStarAnim 1.2s linear infinite; }
+.animate-blink-a { animation: blinkA 4s infinite ease-in-out; }
+.animate-blink-b { animation: blinkB 5s infinite ease-in-out; }
+.animate-blink-c { animation: blinkC 6s infinite ease-in-out; }
+
+/* Desktop-only Glow animations to preserve mobile frame rates */
+@media (min-width: 768px) {
+  .animate-glow-1 { animation: floatGlow1 8s infinite ease-in-out; }
+  .animate-glow-2 { animation: floatGlow2 10s infinite ease-in-out; }
+  .animate-glow-3 { animation: floatGlow3 7s infinite ease-in-out; }
 }

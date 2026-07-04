@@ -3,17 +3,21 @@ import { motion } from 'framer-motion';
 import { FiArrowUp, FiTwitter, FiInstagram, FiLinkedin, FiGithub } from 'react-icons/fi';
 
 const Footer = () => {
-  const [stars] = useState(() =>
+  const [starGroups] = useState(() => {
     // Generate random stars for the footer background
-    Array.from({ length: 50 }).map((_, i) => ({
+    const allStars = Array.from({ length: 50 }).map((_, i) => ({
       id: i,
       size: Math.random() * 2 + 0.5,
       x: Math.random() * 100,
       y: Math.random() * 100,
       opacity: Math.random() * 0.5 + 0.1,
       duration: Math.random() * 3 + 2,
-    }))
-  );
+    }));
+    return {
+      a: allStars.filter((_, i) => i % 2 === 0),
+      b: allStars.filter((_, i) => i % 2 === 1),
+    };
+  });
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -30,12 +34,8 @@ const Footer = () => {
       {/* Animated Stars Background */}
       <div className="absolute inset-0 pointer-events-none z-0">
         {/* Star Group A */}
-        <motion.div
-          animate={{ opacity: [0.2, 0.8, 0.2] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0"
-        >
-          {stars.filter((_, i) => i % 2 === 0).map((star) => (
+        <div className="absolute inset-0 animate-blink-b" style={{ animationDuration: '4s' }}>
+          {starGroups.a.map((star) => (
             <div
               key={star.id}
               className="absolute bg-white rounded-full"
@@ -48,15 +48,11 @@ const Footer = () => {
               }}
             />
           ))}
-        </motion.div>
+        </div>
 
         {/* Star Group B */}
-        <motion.div
-          animate={{ opacity: [0.1, 0.6, 0.1] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="absolute inset-0"
-        >
-          {stars.filter((_, i) => i % 2 === 1).map((star) => (
+        <div className="absolute inset-0 animate-blink-c" style={{ animationDelay: '1s', animationDuration: '5s' }}>
+          {starGroups.b.map((star) => (
             <div
               key={star.id}
               className="absolute bg-white rounded-full"
@@ -69,10 +65,10 @@ const Footer = () => {
               }}
             />
           ))}
-        </motion.div>
+        </div>
 
         {/* Subtle Bottom Glow */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[200px] bg-gradient-to-t from-[#6D5DF6]/10 to-transparent blur-[100px]" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[200px] bg-gradient-to-t from-[#6D5DF6]/10 to-transparent blur-[50px] md:blur-[100px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">

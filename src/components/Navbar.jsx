@@ -23,7 +23,8 @@ const Navbar = () => {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 50);
+          const scrolled = window.scrollY > 50;
+          setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
           ticking = false;
         });
         ticking = true;
@@ -74,16 +75,21 @@ const Navbar = () => {
     // Attempt to observe already-mounted elements
     const isComplete = checkAndObserve();
 
-    // If some lazy-loaded elements are not mounted yet, listen on scroll to discover them
+    // If some lazy-loaded elements are not mounted yet, use MutationObserver to discover them
     if (!isComplete) {
-      const handleScrollCheck = () => {
+      const mutationObserver = new MutationObserver(() => {
         if (checkAndObserve()) {
-          window.removeEventListener('scroll', handleScrollCheck);
+          mutationObserver.disconnect();
         }
-      };
-      window.addEventListener('scroll', handleScrollCheck, { passive: true });
+      });
+      const targetNode = document.getElementById('root') || document.body;
+      mutationObserver.observe(targetNode, {
+        childList: true,
+        subtree: true,
+      });
+
       return () => {
-        window.removeEventListener('scroll', handleScrollCheck);
+        mutationObserver.disconnect();
         observer.disconnect();
       };
     }
@@ -128,7 +134,7 @@ const Navbar = () => {
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
         isScrolled
-          ? 'bg-[#020617]/75 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-white/10 py-3'
+          ? 'bg-[#020617]/75 backdrop-blur-md lg:backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-white/10 py-3'
           : 'bg-transparent border-transparent py-6'
       }`}
     >

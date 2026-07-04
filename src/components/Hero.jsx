@@ -30,8 +30,8 @@ const Hero = () => {
   };
 
   // Generate static starfield on mount to avoid hydration issues
-  const [stars] = useState(() =>
-    Array.from({ length: 120 }).map((_, i) => ({
+  const [starGroups] = useState(() => {
+    const allStars = Array.from({ length: 120 }).map((_, i) => ({
       id: i,
       size: Math.random() * 2.5 + 0.5,
       x: Math.random() * 100,
@@ -39,8 +39,13 @@ const Hero = () => {
       opacity: Math.random() * 0.7 + 0.3,
       duration: Math.random() * 3 + 2,
       delay: Math.random() * 2,
-    }))
-  );
+    }));
+    return {
+      a: allStars.filter((_, i) => i % 3 === 0),
+      b: allStars.filter((_, i) => i % 3 === 1),
+      c: allStars.filter((_, i) => i % 3 === 2),
+    };
+  });
 
   // Pre-generate shooting star coordinates to keep them stable and pure
   const [shootingStars] = useState(() =>
@@ -71,12 +76,8 @@ const Hero = () => {
         className="absolute inset-[-5%] w-[110%] h-[110%] pointer-events-none z-0"
       >
         {/* Star Group A */}
-        <motion.div
-          animate={{ opacity: [0.3, 0.9, 0.3] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0"
-        >
-          {stars.filter((_, i) => i % 3 === 0).map((star) => (
+        <div className="absolute inset-0 animate-blink-a">
+          {starGroups.a.map((star) => (
             <div
               key={star.id}
               className="absolute bg-white rounded-full"
@@ -89,15 +90,11 @@ const Hero = () => {
               }}
             />
           ))}
-        </motion.div>
+        </div>
 
         {/* Star Group B */}
-        <motion.div
-          animate={{ opacity: [0.2, 0.8, 0.2] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="absolute inset-0"
-        >
-          {stars.filter((_, i) => i % 3 === 1).map((star) => (
+        <div className="absolute inset-0 animate-blink-b">
+          {starGroups.b.map((star) => (
             <div
               key={star.id}
               className="absolute bg-white rounded-full"
@@ -110,15 +107,11 @@ const Hero = () => {
               }}
             />
           ))}
-        </motion.div>
+        </div>
 
         {/* Star Group C */}
-        <motion.div
-          animate={{ opacity: [0.1, 0.7, 0.1] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute inset-0"
-        >
-          {stars.filter((_, i) => i % 3 === 2).map((star) => (
+        <div className="absolute inset-0 animate-blink-c">
+          {starGroups.c.map((star) => (
             <div
               key={star.id}
               className="absolute bg-white rounded-full"
@@ -131,26 +124,19 @@ const Hero = () => {
               }}
             />
           ))}
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* 3. Shooting Stars */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         {shootingStars.map((star) => (
-          <motion.div
+          <div
             key={`shooting-star-${star.id}`}
-            initial={{ x: '120vw', y: '-20vh', opacity: 1 }}
-            animate={{ x: '-20vw', y: '100vh', opacity: 0 }}
-            transition={{
-              duration: 1.2,
-              delay: star.delay,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
-            className="absolute w-40 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent transform -rotate-45"
+            className="absolute w-40 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent animate-shooting-star"
             style={{
               top: `${star.top}%`,
               right: `${star.right}%`,
+              animationDelay: `${star.delay}s`,
             }}
           />
         ))}
@@ -161,24 +147,18 @@ const Hero = () => {
         style={{ x: planetX, y: planetY }}
         className="absolute top-[15%] right-[5%] md:right-[15%] text-[#6D5DF6]/20 pointer-events-none blur-[2px] z-0"
       >
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
-        >
+        <div className="animate-spin-clockwise-120">
           <IoPlanetOutline className="text-[200px] md:text-[300px]" />
-        </motion.div>
+        </div>
       </motion.div>
 
       <motion.div
         style={{ x: astronautX, y: astronautY }}
         className="absolute bottom-[20%] left-[5%] md:left-[15%] text-[#22D3EE]/30 pointer-events-none z-0"
       >
-        <motion.div
-          animate={{ y: [-20, 20, -20], rotate: [-10, 10, -10] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        >
+        <div className="animate-float-astronaut">
           <FaUserAstronaut className="text-[100px] md:text-[150px]" />
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* 5. Main Hero Content */}
@@ -252,13 +232,11 @@ const Hero = () => {
         <span className="text-gray-400 font-inter text-xs tracking-widest uppercase mb-2 group-hover:text-white transition-colors duration-300">
           Scroll to explore
         </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm group-hover:border-[#22D3EE]/50 transition-colors duration-300"
+        <div
+          className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-sm group-hover:border-[#22D3EE]/50 transition-colors duration-300 animate-bounce-scroll"
         >
           <FiChevronDown className="text-white text-xl" />
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );

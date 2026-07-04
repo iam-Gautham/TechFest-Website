@@ -38,8 +38,8 @@ const Register = () => {
     <section id="register" className="relative w-full min-h-screen flex items-center justify-center py-32 px-6 overflow-hidden z-10">
       
       {/* Cosmic Background Glows */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#6D5DF6]/20 blur-[150px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#22D3EE]/15 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#6D5DF6]/20 blur-[70px] md:blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#22D3EE]/15 blur-[60px] md:blur-[120px] rounded-full pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 40 }}
@@ -72,12 +72,9 @@ const Register = () => {
           </div>
 
           <div className="relative z-10 mt-12 lg:mt-0 flex items-center justify-center opacity-80">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-            >
+            <div className="animate-spin-clockwise-60">
               <IoPlanetOutline className="text-[180px] text-[#6D5DF6]/40 blur-[1px]" />
-            </motion.div>
+            </div>
           </div>
         </div>
 

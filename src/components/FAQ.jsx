@@ -31,7 +31,7 @@ const FAQ = () => {
     <section id="faq" className="relative w-full py-24 overflow-hidden z-10">
       
       {/* Background Glow */}
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#22D3EE]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#22D3EE]/5 blur-[60px] md:blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
         

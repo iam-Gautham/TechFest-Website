@@ -51,7 +51,7 @@ const About = () => {
     <section id="about" className="relative w-full py-24 md:py-32 overflow-hidden z-10">
       
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#6D5DF6]/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#6D5DF6]/10 blur-[60px] md:blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -65,44 +65,30 @@ const About = () => {
             className="relative flex justify-center items-center w-full max-w-[400px] lg:max-w-[500px] mx-auto aspect-square"
           >
             {/* Outer dashed orbit */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 border-[2px] border-dashed border-[#22D3EE]/20 rounded-full"
+            <div
+              className="absolute inset-0 border-[2px] border-dashed border-[#22D3EE]/20 rounded-full animate-spin-clockwise-40"
             />
             {/* Middle solid orbit */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-8 md:inset-12 border border-[#6D5DF6]/30 rounded-full"
+            <div
+              className="absolute inset-8 md:inset-12 border border-[#6D5DF6]/30 rounded-full animate-spin-counter-clockwise-30"
             />
             {/* Inner accent orbit */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-16 md:inset-24 border border-[#FBBF24]/20 rounded-full"
+            <div
+              className="absolute inset-16 md:inset-24 border border-[#FBBF24]/20 rounded-full animate-spin-clockwise-20"
             />
             
             {/* Core Glow */}
-            <div className="absolute inset-20 md:inset-32 bg-[#22D3EE]/10 blur-[50px] rounded-full" />
+            <div className="absolute inset-20 md:inset-32 bg-[#22D3EE]/10 blur-[30px] md:blur-[50px] rounded-full" />
             
             {/* Floating Earth Icon */}
-            <motion.div
-              animate={{ y: [-15, 15, -15] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative z-10"
-            >
-              <IoEarthOutline className="text-[160px] md:text-[220px] text-[#22D3EE] drop-shadow-[0_0_40px_rgba(34,211,238,0.5)] opacity-90" />
-            </motion.div>
+            <div className="relative z-10 animate-float-earth">
+              <IoEarthOutline className="text-[160px] md:text-[220px] text-[#22D3EE] drop-shadow-[0_0_20px_rgba(34,211,238,0.4)] md:drop-shadow-[0_0_40px_rgba(34,211,238,0.5)] opacity-90" />
+            </div>
 
             {/* Orbiting Satellite/Dot */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-0 z-20"
-            >
+            <div className="absolute inset-0 z-20 animate-spin-clockwise-10">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#6D5DF6] rounded-full shadow-[0_0_15px_#6D5DF6]" />
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Right Column: Content & Stats */}

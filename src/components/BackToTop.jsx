@@ -11,7 +11,8 @@ const BackToTop = () => {
     const toggleVisibility = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setIsVisible(window.scrollY > 400);
+          const isOver = window.scrollY > 400;
+          setIsVisible((prev) => (prev !== isOver ? isOver : prev));
           ticking = false;
         });
         ticking = true;

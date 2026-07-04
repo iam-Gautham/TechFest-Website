@@ -5,37 +5,37 @@ import { FiX, FiMaximize2 } from 'react-icons/fi';
 const galleryData = [
   {
     id: 1,
-    src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop',
+    src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=60&w=600&auto=format&fit=crop',
     title: 'Mission Control',
     subtitle: 'Global Coordination Hub',
   },
   {
     id: 2,
-    src: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop',
+    src: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=60&w=600&auto=format&fit=crop',
     title: 'Orbital View',
     subtitle: 'Earth from IGNITO Station',
   },
   {
     id: 3,
-    src: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=800&auto=format&fit=crop',
+    src: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=60&w=600&auto=format&fit=crop',
     title: 'Mars Rover Prototype',
     subtitle: 'Robotics Competition 2025',
   },
   {
     id: 4,
-    src: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?q=80&w=800&auto=format&fit=crop',
+    src: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?q=60&w=600&auto=format&fit=crop',
     title: 'Liftoff Sequence',
     subtitle: 'Rocketry Finals',
   },
   {
     id: 5,
-    src: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=800&auto=format&fit=crop',
+    src: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=60&w=600&auto=format&fit=crop',
     title: 'Deep Space Nebula',
     subtitle: 'Astrophotography Exhibit',
   },
   {
     id: 6,
-    src: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=800&auto=format&fit=crop',
+    src: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=60&w=600&auto=format&fit=crop',
     title: 'Starship Interstellar',
     subtitle: 'Designathon Concept',
   },
@@ -77,7 +77,7 @@ const Gallery = () => {
     <section id="gallery" className="relative w-full py-24 overflow-hidden z-10">
       
       {/* Background Decor */}
-      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#6D5DF6]/5 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#6D5DF6]/5 blur-[70px] md:blur-[150px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         
@@ -129,6 +129,7 @@ const Gallery = () => {
                 src={item.src}
                 alt={item.title}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
               />
               
